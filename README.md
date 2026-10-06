@@ -67,8 +67,7 @@ Much of what I build comes directly from problems encountered while operating re
 
 | Project                                                             | What it does                                                                                                                                                              |
 | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [**StePanel**](https://github.com/cyberducttape/StePanel)           | Operator-focused Linux hosting control plane written in Go for server management, cPanel migrations, backups, database operations, auditing, and infrastructure workflows |
-| [**FPM Lens**](https://github.com/cyberducttape/FPM_Lens)           | Evidence-based PHP-FPM capacity planner that analyzes real memory usage and generates explainable, memory-bounded configuration recommendations                           |
+| [**StePanel**](https://github.com/cyberducttape/StePanel)           | Operator-focused Linux hosting control plane written in Go for server management, cPanel migrations, backups, database operations, auditing, and infrastructure workflows |                         |
 | [**WayExpand**](https://github.com/cyberducttape/wayexpand)         | Privacy-first Wayland text expander for Linux written in Rust, with GUI/CLI management, snippet automation, Espanso import, and multiple native Wayland backends          |
 | [**MailSwiftSync**](https://github.com/cyberducttape/MailSwiftSync) | Mail migration control plane designed to make large mailbox migrations observable, reviewable, recoverable, and verifiable                                                |
 
