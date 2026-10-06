@@ -95,23 +95,6 @@ Current areas of development include:
 
 The project is written primarily in **Go** and focuses on building reliable operator workflows rather than simply wrapping shell commands in a web interface.
 
----
-
-### [FPM Lens](https://github.com/cyberducttape/FPM_Lens)
-
-A review-first PHP-FPM capacity planning and analysis tool.
-
-Instead of guessing at `pm.max_children` or relying on generic tuning formulas, FPM Lens measures real workload behavior and memory consumption before generating recommendations.
-
-The goal is to make PHP-FPM tuning:
-
-* Evidence-based
-* Explainable
-* Repeatable
-* Memory-aware
-* Safe for production environments
-
-Recommendations are presented for human review rather than automatically modifying production configuration.
 
 ---
 
