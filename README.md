@@ -1,193 +1,241 @@
 # Stephan Loesevitz
 
-**Linux Systems Engineer | Infrastructure Automation | Reliability Engineering**
+**Linux Systems Engineer · Infrastructure Automation · Reliability Engineering · Open Source**
 
-I build tools and systems that make Linux infrastructure safer to operate.
-
-My work focuses on production hosting environments, infrastructure automation, migrations, observability, security, and operational tooling. I enjoy turning repetitive or failure-prone administrator workflows into software that is easier to understand, review, recover, and trust.
-
-Much of what I build comes directly from problems encountered while operating real Linux systems.
-
-## What I work with
-
-**Linux & Infrastructure**
-
-* Red Hat Enterprise Linux
-* AlmaLinux
-* Debian
-* Ubuntu
-* systemd
-* Docker
-* Kubernetes
-* Virtualization and VPS infrastructure
-
-**Web & Hosting**
-
-* Apache
-* Nginx
-* cPanel
-* PHP-FPM
-* DNS
-* SSL/TLS
-* Mail infrastructure
-
-**Databases**
-
-* MySQL
-* MariaDB
-* PostgreSQL
-* Database migrations
-* Performance troubleshooting
-* Backup and recovery
-
-**Automation & Development**
-
-* Go
-* Rust
-* Python
-* Bash
-* Ansible
-* Git
-* Infrastructure as Code
-
-**Operations & Reliability**
-
-* Server migrations
-* Incident troubleshooting
-* Capacity planning
-* Security hardening
-* Fail2ban automation
-* Monitoring and diagnostics
-* Backup and recovery workflows
-* Production safety guardrails
+*Building software for the problems infrastructure engineers actually encounter.*
 
 ---
 
-## Featured Projects
+I'm a Linux systems engineer who enjoys understanding how infrastructure works beneath the abstraction layer — and building tools that make it more reliable, secure, and easier to operate.
 
-| Project                                                             | What it does                                                                                                                                                              |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [**StePanel**](https://github.com/cyberducttape/StePanel)           | Operator-focused Linux hosting control plane written in Go for server management, cPanel migrations, backups, database operations, auditing, and infrastructure workflows |                         |
-| [**WayExpand**](https://github.com/cyberducttape/wayexpand)         | Privacy-first Wayland text expander for Linux written in Rust, with GUI/CLI management, snippet automation, Espanso import, and multiple native Wayland backends          |
-| [**MailSwiftSync**](https://github.com/cyberducttape/MailSwiftSync) | Mail migration control plane designed to make large mailbox migrations observable, reviewable, recoverable, and verifiable                                                |
+My background is in production Linux environments, hosting infrastructure, server migrations, incident response, database recovery, security, and automation.
+
+Many of my open-source projects started with a problem I encountered while operating real systems. Sometimes it was a repetitive administrative task. Sometimes it was a missing tool. Sometimes it was an existing solution that made a relatively simple problem unnecessarily complicated.
+
+Rather than repeatedly working around those problems, I prefer building something that solves them.
+
+**I believe good infrastructure software should make the operator's job easier without taking away the operator's control.**
 
 ---
 
-## Currently Building
+## Featured Open-Source Projects
+
+| Project | Language / Focus | Description |
+|---|---|---|
+| [**StePanel**](https://github.com/cyberducttape/StePanel) | Go · Infrastructure | Safety-first Linux hosting and infrastructure control plane |
+| [**WayExpand**](https://github.com/cyberducttape/wayexpand) | Rust · Desktop Linux | Privacy-first, Wayland-native text expansion and workflow automation |
+| [**MailSwiftSync**](https://github.com/cyberducttape/MailSwiftSync) | Mail Infrastructure | Observable, recoverable, and verifiable mailbox migrations |
 
 ### [StePanel](https://github.com/cyberducttape/StePanel)
 
-A safety-first control plane for Linux hosting infrastructure.
+**Infrastructure management without the black box.**
 
-StePanel is designed around the idea that infrastructure tooling should make dangerous operations easier to understand and harder to perform accidentally.
+StePanel is an operator-focused Linux hosting control plane written in Go, designed around production safety, transparency, and recoverability.
 
-Current areas of development include:
+Traditional hosting panels often hide the complexity of infrastructure. StePanel aims to manage that complexity without hiding what is happening underneath.
 
-* Durable background job execution
-* cPanel and hosting migrations
-* Database administration
-* Backup and restore workflows
-* Server resource controls
-* Operational auditing
-* Failure recovery
-* Reproducible releases
-* Infrastructure health and diagnostics
+Development focuses on:
 
-The project is written primarily in **Go** and focuses on building reliable operator workflows rather than simply wrapping shell commands in a web interface.
+- Linux server and hosting administration
+- cPanel and infrastructure migrations
+- Durable background job execution
+- Database administration
+- Backup, restoration, and disaster recovery
+- Resource management and capacity controls
+- Operational auditing and diagnostics
+- Failure recovery and production safety
+- Reproducible releases
 
+The objective is not to put a web interface on top of shell commands. It is to build infrastructure workflows that operators can inspect, understand, and trust.
+
+[Explore StePanel →](https://github.com/cyberducttape/StePanel)
 
 ---
 
 ### [WayExpand](https://github.com/cyberducttape/wayexpand)
 
-A privacy-first text expansion platform built specifically for modern Linux Wayland desktops.
+**Text expansion for the Linux desktop we actually use today.**
 
-WayExpand is written in **Rust** and explores a Wayland-native approach to reliable text expansion rather than relying entirely on legacy X11 behavior.
+WayExpand is a privacy-first text expansion and productivity platform written in Rust, built specifically for modern Wayland environments.
+
+Wayland introduces a fundamentally different approach to input handling, security, and application isolation. WayExpand embraces that architecture rather than treating Wayland as an inconvenient replacement for X11.
 
 Features and development areas include:
 
-* Native Wayland integration
-* GUI and CLI snippet management
-* Fast text expansion
-* Espanso configuration import
-* wlroots virtual keyboard support
-* libei/EIS integration
-* Wayland input-method support
-* Local-first operation
-* Privacy-conscious logging
-* Backend diagnostics and environment detection
+- Native Wayland text expansion
+- Graphical and command-line snippet management
+- Developer and administrator workflow automation
+- Espanso configuration import
+- wlroots virtual keyboard integration
+- libei/EIS integration
+- Wayland input-method protocols
+- Compositor and environment detection
+- Local-first, privacy-conscious operation
+- Backend diagnostics and troubleshooting
 
-The long-term goal is simple:
+The goal is to make text expansion accessible to everyday Linux users while remaining powerful enough for developers, systems administrators, and infrastructure engineers.
 
-> Make text expansion on Wayland boringly reliable.
+*Text expansion on Wayland should be boringly reliable.*
+
+[Explore WayExpand →](https://github.com/cyberducttape/wayexpand)
 
 ---
 
 ### [MailSwiftSync](https://github.com/cyberducttape/MailSwiftSync)
 
-A migration control plane for large mailbox moves.
+**Moving mail is easy. Proving that everything arrived is the difficult part.**
 
-Mail migrations are easy to start and surprisingly difficult to prove correct. MailSwiftSync focuses on the operational side of migration: visibility, verification, retries, failure recovery, and auditability.
+MailSwiftSync is a migration control plane designed around the operational challenges of moving mailboxes between environments.
 
-The project is being designed around:
+Large mail migrations require more than transferring messages. They require visibility into what happened, what failed, what needs to be retried, and whether the destination contains what it should.
 
-* Pre-migration validation
-* Controlled synchronization
-* Progress visibility
-* Failure tracking
-* Retry-safe operations
-* Migration verification
-* Audit history
-* Recovery workflows
+Development focuses on:
 
-The objective is not simply to move mail.
+- Pre-migration discovery and validation
+- Controlled mailbox synchronization
+- Migration progress and visibility
+- Failure detection and tracking
+- Retry-safe operations
+- Migration verification
+- Operational audit history
+- Recoverable migration workflows
 
-It is to make migrations **safe, reviewable, recoverable, and provable**.
+The objective is to make mailbox migrations predictable, reviewable, recoverable, and verifiable.
 
----
+Because a successful exit code is not necessarily proof of a successful migration.
 
-## Engineering Approach
-
-I tend to build infrastructure software around a few principles:
-
-**Prefer evidence over assumptions.**
-Measure the system before changing it.
-
-**Make dangerous operations reviewable.**
-Production automation should help operators understand what will happen before it happens.
-
-**Design for failure.**
-Retries, rollback paths, checkpoints, logs, and recoverability matter as much as the happy path.
-
-**Automate repetition, not judgment.**
-Automation should remove repetitive work while preserving human control over high-impact decisions.
-
-**Operational tools should explain themselves.**
-A recommendation is more useful when an operator can understand why it was made.
+[Explore MailSwiftSync →](https://github.com/cyberducttape/MailSwiftSync)
 
 ---
 
-## Current Areas of Interest
+## Technical Toolbox
 
-I'm continuing to deepen my work in:
+| Domain | Technologies |
+|---|---|
+| **Programming** | Go, Rust, Python, Bash |
+| **Operating Systems** | RHEL, AlmaLinux, Debian, Ubuntu |
+| **Infrastructure** | systemd, Docker, Kubernetes, Virtualization, VPS Infrastructure |
+| **Automation** | Ansible, Git, Infrastructure as Code |
+| **Web Infrastructure** | Apache, Nginx, cPanel/WHM, PHP-FPM |
+| **Networking** | TCP/IP, DNS, Reverse Proxies, SSL/TLS |
+| **Databases** | MySQL, MariaDB, PostgreSQL |
+| **Security** | Linux Hardening, Firewall Management, Fail2ban |
+| **Reliability** | Observability, Diagnostics, Capacity Planning, Disaster Recovery |
+| **Operations** | Production Migrations, Incident Response, Performance Troubleshooting |
 
-* Linux infrastructure engineering
-* Site Reliability Engineering
-* Platform engineering
-* Infrastructure automation
-* Kubernetes
-* Infrastructure as Code
-* Distributed systems
-* Observability
-* Database reliability
-* Secure systems programming with Go and Rust
+Technology is the toolbox. Understanding the system is the skill.
 
 ---
 
-## Connect
+## What I Do
 
-* [LinkedIn](https://www.linkedin.com/in/stephan-loesevitz-85646b225/)
-* [cyberducttape.com](https://cyberducttape.com)
-* [GitHub Projects](https://github.com/cyberducttape?tab=repositories)
+My work sits at the intersection of Linux systems engineering, infrastructure automation, software development, and operational reliability.
 
-Open to conversations around **Linux infrastructure, systems engineering, SRE, platform operations, hosting automation, and infrastructure tooling**.
+I'm particularly interested in solving problems involving:
+
+- Production Linux infrastructure
+- Complex server and application migrations
+- Infrastructure automation and orchestration
+- Database corruption, recovery, and reliability
+- Application and infrastructure performance
+- Observability and incident reconstruction
+- Security hardening and infrastructure isolation
+- Capacity planning and resource management
+- Reliable operational tooling
+- Reducing repetitive administrative work
+
+I enjoy investigating not only why something failed, but also why the surrounding systems allowed that failure to become an operational problem.
+
+---
+
+## Engineering Philosophy
+
+### Observe before changing.
+
+Understand the current state of a system before attempting to modify it. Evidence is more useful than assumptions.
+
+### Reduce the blast radius.
+
+Infrastructure changes should have predictable consequences. A small failure should not become an unnecessarily large incident.
+
+### Design for failure.
+
+Retries, checkpoints, rollback strategies, useful logs, and recovery paths are part of the design — not features to add after something breaks.
+
+### Automate repetition, not judgment.
+
+Good automation removes repetitive work while preserving meaningful human control over high-impact decisions.
+
+### Make infrastructure explainable.
+
+An operator should be able to understand what a tool is doing, why it is doing it, and what happens when something goes wrong.
+
+### Prefer reliability over unnecessary complexity.
+
+The most impressive infrastructure is often the infrastructure nobody has to think about.
+
+---
+
+## Beyond the Happy Path
+
+When building software, I'm often more interested in what happens when something goes wrong than when everything works as expected.
+
+- What happens when a migration is interrupted?
+- Can an operation be safely retried?
+- What happens when a dependency becomes unavailable?
+- Can an administrator understand the failure without reading the source code?
+- Can someone unfamiliar with the project install and operate it successfully?
+- Can the system recover without making the original problem worse?
+
+These questions influence how I approach architecture, development, testing, documentation, and user experience.
+
+Software is not finished simply because it works on the developer's machine.
+
+---
+
+## Currently Exploring
+
+I'm continually expanding my knowledge across:
+
+- Site Reliability Engineering (SRE)
+- Platform engineering
+- Distributed systems
+- Kubernetes internals
+- Infrastructure as Code
+- Database storage engines and internals
+- Linux kernel and operating system internals
+- Observability and telemetry
+- Secure systems programming with Go and Rust
+- Infrastructure resilience and failure recovery
+
+I enjoy taking technologies apart, understanding the underlying architecture, and exploring how I would build them from scratch.
+
+---
+
+## Open Source & Collaboration
+
+I believe useful software comes from understanding real problems and being willing to question existing approaches.
+
+My repositories are also places to experiment, learn, and collaborate.
+
+Contributions, architecture discussions, bug reports, feature requests, documentation improvements, and constructive criticism are welcome.
+
+You don't need to be a senior engineer to contribute. A fresh perspective, a well-described bug, or a confusing installation experience can be just as valuable as a pull request.
+
+If you've encountered a Linux or infrastructure problem that you think deserves better tooling, I'd be interested in hearing about it.
+
+---
+
+## Connect With Me
+
+| Platform | Link |
+|---|---|
+| LinkedIn | [Connect with me](https://www.linkedin.com/in/stephan-loesevitz-85646b225/) |
+| Website | [cyberducttape.com](https://cyberducttape.com) |
+| GitHub | [Explore my repositories](https://github.com/cyberducttape?tab=repositories) |
+
+Open to conversations, collaboration, and opportunities involving **Linux systems engineering, infrastructure engineering, SRE, platform engineering, and infrastructure automation.**
+
+---
+
+*Understand the system. Question the abstraction. Reduce the complexity. Build something better.*
