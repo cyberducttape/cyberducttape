@@ -1,241 +1,353 @@
-# Stephan Loesevitz
+# Stephan Loesevitz | CyberDuctTape
 
-**Linux Systems Engineer · Infrastructure Automation · Reliability Engineering · Open Source**
+**Linux Systems Engineer · Systems Administrator · Infrastructure Automation · Open-Source Developer**
 
-*Building software for the problems infrastructure engineers actually encounter.*
-
----
-
-I'm a Linux systems engineer who enjoys understanding how infrastructure works beneath the abstraction layer — and building tools that make it more reliable, secure, and easier to operate.
-
-My background is in production Linux environments, hosting infrastructure, server migrations, incident response, database recovery, security, and automation.
-
-Many of my open-source projects started with a problem I encountered while operating real systems. Sometimes it was a repetitive administrative task. Sometimes it was a missing tool. Sometimes it was an existing solution that made a relatively simple problem unnecessarily complicated.
-
-Rather than repeatedly working around those problems, I prefer building something that solves them.
-
-**I believe good infrastructure software should make the operator's job easier without taking away the operator's control.**
+*Building software for problems I've actually had to deal with.*
 
 ---
 
-## Featured Open-Source Projects
+## 👋 About Me
 
-| Project | Language / Focus | Description |
+I'm a Linux systems administrator who gradually went from writing scripts to make my own job easier to building full-fledged software.
+
+My professional background includes production Linux infrastructure, web hosting, server migrations, database recovery, security, automation, and troubleshooting the kinds of problems that rarely have a convenient answer on Stack Overflow.
+
+Many of my projects started with a simple question:
+
+**Why am I still doing this manually?**
+
+Others started because existing solutions were too complicated, too restrictive, or simply didn't solve the problem the way I needed them to.
+
+I enjoy understanding how technology works beneath the abstraction layer. Whether it's recovering a corrupted database, investigating a Linux desktop integration issue, or building a hosting control panel, I want to understand what's actually happening.
+
+And occasionally, a small weekend script turns into an entire software project.
+
+That's how CyberDuctTape came to be.
+
+---
+
+## 🚀 My Open-Source Projects
+
+| Project | Technology | Purpose |
 |---|---|---|
-| [**StePanel**](https://github.com/cyberducttape/StePanel) | Go · Infrastructure | Safety-first Linux hosting and infrastructure control plane |
-| [**WayExpand**](https://github.com/cyberducttape/wayexpand) | Rust · Desktop Linux | Privacy-first, Wayland-native text expansion and workflow automation |
-| [**MailSwiftSync**](https://github.com/cyberducttape/MailSwiftSync) | Mail Infrastructure | Observable, recoverable, and verifiable mailbox migrations |
+| [StePanel](https://github.com/cyberducttape/StePanel) | Go | Linux hosting and infrastructure management |
+| [WayExpand](https://github.com/cyberducttape/wayexpand) | Rust | Wayland text expansion and productivity |
+| [MailSwiftSync](https://github.com/cyberducttape/MailSwiftSync) | Rust | Reliable, verifiable mailbox migrations |
+| [Screamless](https://github.com/cyberducttape/ScreemLess) | Rust | Infrastructure dependency discovery |
 
-### [StePanel](https://github.com/cyberducttape/StePanel)
+### 🖥️ [StePanel](https://github.com/cyberducttape/StePanel)
 
 **Infrastructure management without the black box.**
 
-StePanel is an operator-focused Linux hosting control plane written in Go, designed around production safety, transparency, and recoverability.
+An open-source Linux hosting control panel designed around the needs of actual systems administrators.
 
-Traditional hosting panels often hide the complexity of infrastructure. StePanel aims to manage that complexity without hiding what is happening underneath.
-
-Development focuses on:
-
-- Linux server and hosting administration
-- cPanel and infrastructure migrations
-- Durable background job execution
+- Website and hosting management
+- cPanel migrations
 - Database administration
-- Backup, restoration, and disaster recovery
-- Resource management and capacity controls
-- Operational auditing and diagnostics
-- Failure recovery and production safety
-- Reproducible releases
+- Backup verification and restoration
+- Durable background jobs
+- Security and operational auditing
+- Resource management
+- Disaster recovery
 
-The objective is not to put a web interface on top of shell commands. It is to build infrastructure workflows that operators can inspect, understand, and trust.
+I wanted to build a hosting control panel that doesn't hide infrastructure from the people responsible for maintaining it.
 
-[Explore StePanel →](https://github.com/cyberducttape/StePanel)
+A backup that has never been restored is an assumption, not a recovery strategy.
+
+**Status:** Operator Beta.
+
+[Repository](https://github.com/cyberducttape/StePanel) · [Releases](https://github.com/cyberducttape/StePanel/releases) · [Issues](https://github.com/cyberducttape/StePanel/issues)
 
 ---
 
-### [WayExpand](https://github.com/cyberducttape/wayexpand)
+### ⌨️ [WayExpand](https://github.com/cyberducttape/wayexpand)
 
-**Text expansion for the Linux desktop we actually use today.**
+**Type less. Keep your words local.**
 
-WayExpand is a privacy-first text expansion and productivity platform written in Rust, built specifically for modern Wayland environments.
+A privacy-first text expansion and productivity application built for modern Wayland desktops.
 
-Wayland introduces a fundamentally different approach to input handling, security, and application isolation. WayExpand embraces that architecture rather than treating Wayland as an inconvenient replacement for X11.
-
-Features and development areas include:
-
-- Native Wayland text expansion
-- Graphical and command-line snippet management
-- Developer and administrator workflow automation
+- Local, offline text expansion
+- Graphical and terminal-based snippet management
+- Infrastructure and developer templates
 - Espanso configuration import
-- wlroots virtual keyboard integration
-- libei/EIS integration
-- Wayland input-method protocols
-- Compositor and environment detection
-- Local-first, privacy-conscious operation
-- Backend diagnostics and troubleshooting
+- Desktop environment detection
+- Guided first-time setup
+- Multiple Wayland input backends
+- No cloud account or telemetry
 
-The goal is to make text expansion accessible to everyday Linux users while remaining powerful enough for developers, systems administrators, and infrastructure engineers.
+One of my biggest development priorities is making text expansion work across as many Linux desktop environments and Wayland compositors as possible.
 
-*Text expansion on Wayland should be boringly reliable.*
+Because working on my desktop isn't the same as working on yours.
 
-[Explore WayExpand →](https://github.com/cyberducttape/wayexpand)
+**Status:** Active development, with compositor compatibility and reliability continuously being improved.
+
+[Repository](https://github.com/cyberducttape/wayexpand) · [Releases](https://github.com/cyberducttape/wayexpand/releases) · [Issues](https://github.com/cyberducttape/wayexpand/issues)
 
 ---
 
-### [MailSwiftSync](https://github.com/cyberducttape/MailSwiftSync)
+### 📬 [MailSwiftSync](https://github.com/cyberducttape/MailSwiftSync)
 
-**Moving mail is easy. Proving that everything arrived is the difficult part.**
+**Moving email is easy. Proving everything arrived is the difficult part.**
 
-MailSwiftSync is a migration control plane designed around the operational challenges of moving mailboxes between environments.
+A local-first mailbox migration control plane built around real-world migration challenges.
 
-Large mail migrations require more than transferring messages. They require visibility into what happened, what failed, what needs to be retried, and whether the destination contains what it should.
-
-Development focuses on:
-
-- Pre-migration discovery and validation
-- Controlled mailbox synchronization
-- Migration progress and visibility
-- Failure detection and tracking
-- Retry-safe operations
-- Migration verification
-- Operational audit history
+- Migration planning and validation
+- Pre-migration rehearsals
+- Bulk mailbox synchronization
+- Migration progress monitoring
+- Failure tracking
 - Recoverable migration workflows
+- Post-migration verification
+- Operational audit history
 
-The objective is to make mailbox migrations predictable, reviewable, recoverable, and verifiable.
+Anyone who has performed large email migrations knows that a successful exit code doesn't necessarily mean a successful migration.
 
-Because a successful exit code is not necessarily proof of a successful migration.
+MailSwiftSync aims to make migrations predictable, observable, recoverable, and verifiable.
 
-[Explore MailSwiftSync →](https://github.com/cyberducttape/MailSwiftSync)
+**Status:** Technical Preview.
+
+[Repository](https://github.com/cyberducttape/MailSwiftSync) · [Releases](https://github.com/cyberducttape/MailSwiftSync/releases) · [Issues](https://github.com/cyberducttape/MailSwiftSync/issues)
 
 ---
 
-## Technical Toolbox
+### 🔍 [Screamless](https://github.com/cyberducttape/ScreemLess)
 
-| Domain | Technologies |
+**Stop the scream test.**
+
+Every experienced systems administrator has probably encountered this conversation:
+
+> Can we shut down this server?
+>
+> What does it do?
+>
+> Nobody knows.
+>
+> Let's turn it off and see who complains.
+
+Screamless is an experimental infrastructure dependency discovery and server archaeology tool intended to help administrators make better-informed decisions.
+
+- Inbound and outbound dependency discovery
+- Passive infrastructure observation
+- Dependency confidence assessment
+- Decommissioning analysis
+- Preflight checks
+- Infrastructure reporting
+
+Because undocumented infrastructure should be investigated before it becomes an incident.
+
+**Status:** Experimental.
+
+[Repository](https://github.com/cyberducttape/ScreemLess) · [Releases](https://github.com/cyberducttape/ScreemLess/releases) · [Issues](https://github.com/cyberducttape/ScreemLess/issues)
+
+---
+
+## 🌍 Why My Software Speaks Multiple Languages
+
+You might notice that several of my projects include language options beyond English.
+
+There's a personal reason for that.
+
+I'm originally from Germany, and my wife is from Indonesia. Coming from a multicultural household gives me an appreciation for how important language can be when interacting with technology.
+
+That is why English, German, and Indonesian are among the languages I prioritize in my software.
+
+- 🇺🇸 English — English
+- 🇩🇪 German — Deutsch
+- 🇮🇩 Indonesian — Bahasa Indonesia
+
+But I don't want language support to stop there.
+
+### Help My Software Speak Your Language
+
+I would love to see my projects translated into more languages with the help of the open-source community.
+
+Whether you speak Spanish, French, Portuguese, Japanese, Arabic, Hindi, Polish, Korean, or any other language, your contributions are welcome.
+
+You can help by:
+
+- Creating new language packs.
+- Improving existing translations.
+- Correcting awkward or inaccurate wording.
+- Reporting untranslated interface elements.
+- Identifying regional formatting and localization issues.
+- Translating documentation and installation instructions.
+
+**You don't need to be a programmer to make a meaningful contribution to open source.**
+
+If you're interested in adding your language, open an issue in the relevant repository so we can work out the best approach together.
+
+Good software shouldn't require everyone to speak the developer's language.
+
+---
+
+## 🛠️ My Technical Toolbox
+
+| Area | Technologies |
 |---|---|
-| **Programming** | Go, Rust, Python, Bash |
-| **Operating Systems** | RHEL, AlmaLinux, Debian, Ubuntu |
-| **Infrastructure** | systemd, Docker, Kubernetes, Virtualization, VPS Infrastructure |
-| **Automation** | Ansible, Git, Infrastructure as Code |
-| **Web Infrastructure** | Apache, Nginx, cPanel/WHM, PHP-FPM |
-| **Networking** | TCP/IP, DNS, Reverse Proxies, SSL/TLS |
-| **Databases** | MySQL, MariaDB, PostgreSQL |
-| **Security** | Linux Hardening, Firewall Management, Fail2ban |
-| **Reliability** | Observability, Diagnostics, Capacity Planning, Disaster Recovery |
-| **Operations** | Production Migrations, Incident Response, Performance Troubleshooting |
+| Programming | Go, Rust, Python, Bash |
+| Linux | AlmaLinux, RHEL, Debian, Ubuntu |
+| Infrastructure | systemd, Docker, Kubernetes, Virtualization |
+| Automation | Ansible, Git, Infrastructure as Code |
+| Web Infrastructure | Apache, Nginx, PHP-FPM |
+| Hosting | cPanel/WHM, DirectAdmin, CWP |
+| Databases | MariaDB, MySQL, PostgreSQL |
+| Networking | TCP/IP, DNS, BIND, SSL/TLS, Reverse Proxies |
+| Security | Linux Hardening, Firewalls, Fail2ban, ModSecurity |
+| Disaster Recovery | Veeam, QNAP, Backup and Restoration |
+| Operations | Incident Response, Migrations, Troubleshooting |
+| Development | Automated Testing, CI/CD, Code Auditing, AI-Assisted Development |
 
 Technology is the toolbox. Understanding the system is the skill.
 
 ---
 
-## What I Do
+## 🧠 How I Approach Software Development
 
-My work sits at the intersection of Linux systems engineering, infrastructure automation, software development, and operational reliability.
+Coming from a systems administration background influences how I build software.
 
-I'm particularly interested in solving problems involving:
+I tend to think about failure before success.
 
-- Production Linux infrastructure
-- Complex server and application migrations
-- Infrastructure automation and orchestration
-- Database corruption, recovery, and reliability
-- Application and infrastructure performance
-- Observability and incident reconstruction
-- Security hardening and infrastructure isolation
-- Capacity planning and resource management
-- Reliable operational tooling
-- Reducing repetitive administrative work
+- What happens if the process is interrupted?
+- What happens if a dependency is unavailable?
+- What happens if permissions are incorrect?
+- Can the operation be safely retried?
+- Can the user recover without losing data?
+- Can someone install it without reading the entire source code?
+- Will it work outside my own development environment?
 
-I enjoy investigating not only why something failed, but also why the surrounding systems allowed that failure to become an operational problem.
+These aren't edge cases. They're normal production conditions.
 
----
+### My Engineering Principles
 
-## Engineering Philosophy
+**Observe before changing.**  
+Understand the current state before attempting to fix it.
 
-### Observe before changing.
+**Reduce the blast radius.**  
+A small failure shouldn't become a major incident.
 
-Understand the current state of a system before attempting to modify it. Evidence is more useful than assumptions.
+**Design for failure.**  
+Recovery, rollback, diagnostics, and useful error messages belong in the architecture.
 
-### Reduce the blast radius.
+**Automate repetition, not judgment.**  
+Automation should reduce administrative work without removing meaningful human control.
 
-Infrastructure changes should have predictable consequences. A small failure should not become an unnecessarily large incident.
+**Make the first five minutes count.**  
+Installation and first-time setup deserve just as much attention as advanced features.
 
-### Design for failure.
+**Never confuse a passing test with a working product.**  
+Automated tests are essential, but real-world environments rarely behave exactly like development environments.
 
-Retries, checkpoints, rollback strategies, useful logs, and recovery paths are part of the design — not features to add after something breaks.
-
-### Automate repetition, not judgment.
-
-Good automation removes repetitive work while preserving meaningful human control over high-impact decisions.
-
-### Make infrastructure explainable.
-
-An operator should be able to understand what a tool is doing, why it is doing it, and what happens when something goes wrong.
-
-### Prefer reliability over unnecessary complexity.
-
-The most impressive infrastructure is often the infrastructure nobody has to think about.
+**Prefer useful software over impressive architecture.**  
+Complexity should solve a problem, not create another one.
 
 ---
 
-## Beyond the Happy Path
+## 🤖 AI-Assisted Software Development
 
-When building software, I'm often more interested in what happens when something goes wrong than when everything works as expected.
+I'm also interested in how AI and coding agents are changing software development, particularly for people coming from an infrastructure and systems administration background.
 
-- What happens when a migration is interrupted?
-- Can an operation be safely retried?
-- What happens when a dependency becomes unavailable?
-- Can an administrator understand the failure without reading the source code?
-- Can someone unfamiliar with the project install and operate it successfully?
-- Can the system recover without making the original problem worse?
+I use AI-assisted development as part of an engineering workflow that includes:
 
-These questions influence how I approach architecture, development, testing, documentation, and user experience.
+- Architecture discussions and design reviews
+- Implementation planning
+- Independent code audits
+- Regression testing
+- Security analysis
+- First-time installation reviews
+- Cross-platform compatibility analysis
+- Documentation and troubleshooting
 
-Software is not finished simply because it works on the developer's machine.
+AI can accelerate development, but it doesn't remove the need to understand architecture, verify assumptions, review code, and test against actual operating environments.
+
+Generating code is becoming easier.
+
+Building reliable software is still engineering.
 
 ---
 
-## Currently Exploring
+## 📚 Currently Exploring
 
-I'm continually expanding my knowledge across:
+I'm continually expanding my knowledge in areas including:
 
+- Site Reliability Engineering
+- Platform Engineering
+- Distributed Systems
+- Database Storage Engines
+- Database Corruption and Recovery
+- Linux Kernel Internals
+- Wayland Protocols
+- Kubernetes Internals
+- Secure Systems Programming
+- Observability and Telemetry
+- AI-Assisted Engineering Workflows
+- Model Context Protocol (MCP)
+
+I particularly enjoy taking existing technologies apart, understanding how they work, and exploring how I would build them from scratch.
+
+There's a significant difference between knowing how to use a technology and understanding why it works.
+
+---
+
+## 🤝 Contributions Are Welcome
+
+You don't need to be an experienced software engineer to contribute to my projects.
+
+Some of the most valuable contributions come from people who simply try to use the software and report what doesn't work.
+
+I'm interested in:
+
+- Bug reports
+- Language packs and translations
+- Documentation improvements
+- Installation and setup feedback
+- Linux distribution compatibility testing
+- Desktop and compositor compatibility testing
+- Security reviews
+- Performance improvements
+- Feature suggestions
+- Architecture discussions
+- Pull requests
+- Constructive criticism
+
+Especially if you're using a different Linux distribution, desktop environment, hardware architecture, or language than I am.
+
+Your environment may expose a problem that my own testing never would.
+
+If something doesn't work, please tell me.
+
+If something is unnecessarily complicated, please tell me that too.
+
+That's how software gets better.
+
+---
+
+## 💼 Professional Interests
+
+I'm open to professional conversations, collaboration, and opportunities involving:
+
+- Linux Systems Engineering
+- Infrastructure Engineering
 - Site Reliability Engineering (SRE)
-- Platform engineering
-- Distributed systems
-- Kubernetes internals
-- Infrastructure as Code
-- Database storage engines and internals
-- Linux kernel and operating system internals
-- Observability and telemetry
-- Secure systems programming with Go and Rust
-- Infrastructure resilience and failure recovery
+- Platform Engineering
+- Infrastructure Automation
+- Systems Programming
+- Technical Operations
+- Disaster Recovery and Infrastructure Resilience
 
-I enjoy taking technologies apart, understanding the underlying architecture, and exploring how I would build them from scratch.
+I enjoy working where infrastructure, automation, and software development intersect.
 
 ---
 
-## Open Source & Collaboration
-
-I believe useful software comes from understanding real problems and being willing to question existing approaches.
-
-My repositories are also places to experiment, learn, and collaborate.
-
-Contributions, architecture discussions, bug reports, feature requests, documentation improvements, and constructive criticism are welcome.
-
-You don't need to be a senior engineer to contribute. A fresh perspective, a well-described bug, or a confusing installation experience can be just as valuable as a pull request.
-
-If you've encountered a Linux or infrastructure problem that you think deserves better tooling, I'd be interested in hearing about it.
-
----
-
-## Connect With Me
+## 🔗 Connect With Me
 
 | Platform | Link |
 |---|---|
-| LinkedIn | [Connect with me](https://www.linkedin.com/in/stephan-loesevitz-85646b225/) |
 | Website | [cyberducttape.com](https://cyberducttape.com) |
+| LinkedIn | [Stephan Loesevitz](https://www.linkedin.com/in/stephan-loesevitz-85646b225/) |
 | GitHub | [Explore my repositories](https://github.com/cyberducttape?tab=repositories) |
-
-Open to conversations, collaboration, and opportunities involving **Linux systems engineering, infrastructure engineering, SRE, platform engineering, and infrastructure automation.**
 
 ---
 
 *Understand the system. Question the abstraction. Reduce the complexity. Build something better.*
+
+**And when all else fails, there's always CyberDuctTape.**
